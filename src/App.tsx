@@ -1,10 +1,11 @@
 import type { JSX } from "react";
-import Carousel from "./Carousel";
+import SlickCarousel from "./SlickCarousel";
 
 const App = (): JSX.Element => {
   return (
     <main>
-      <Carousel />
+      {/* <Carousel /> */}
+      <SlickCarousel />
     </main>
   );
 };

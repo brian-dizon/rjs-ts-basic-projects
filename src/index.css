@@ -257,7 +257,7 @@ ul {
   max-width: 800px;
   position: relative;
   height: 450px;
-  /* overflow: hidden; */
+  overflow: hidden;
 }
 .slide {
   text-align: center;
@@ -350,7 +350,7 @@ ul {
   text-align: center;
 }
 .slick-slide img {
-  display: inline-block;
+  display: inline-block !important;
 }
 
 .slick-prev::before {
