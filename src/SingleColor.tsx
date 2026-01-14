@@ -5,9 +5,17 @@ import { toast } from "react-toastify";
 const SingleColor = ({ rgb, weight, index, hexColor }: SingleColorProps): JSX.Element => {
   const bcg = rgb.join(",");
 
-  const handleClick = () => {
-    toast.success("Copied to clipboard");
-    navigator.clipboard.writeText("#" + hexColor);
+  const handleClick = async () => {
+    if (navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText("#" + hexColor);
+        toast.success("Copied to clipboard");
+      } catch (error) {
+        toast.error("Something went wrong");
+      }
+    } else {
+      toast.error("Clipboard access not available.");
+    }
   };
 
   return (
