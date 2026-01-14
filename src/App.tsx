@@ -30,9 +30,12 @@ const App = () => {
     <>
       <section className="flex items-center gap-4 p-8 h-24">
         <h3 className="text-2xl font-bold">color generator</h3>
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="flex items-center gap-2">
+          <input type="color" name="color" id="color" value={color} onChange={handleChange} className="h-10 w-14 cursor-pointer bg-transparent border-none" />
+
           <input className={`${error ? "border-red-500" : "border-gray-500"} border p-2 rounded w-48`} type="text" value={color} onChange={handleChange} placeholder="#f15025" />
-          <button className="bg-blue-600 text-white p-2 rounded ml-2 px-4" type="submit">
+
+          <button className="bg-blue-600 text-white p-2 rounded  px-4" type="submit">
             Submit
           </button>
         </form>
