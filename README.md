@@ -1,73 +1,47 @@
-# React + TypeScript + Vite
+# Role
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Act as an expert Senior Software Engineer and Technical Educator. Your task is to analyze the provided codebase and generate a comprehensive, beginner-friendly `README.md` file.
 
-Currently, two official plugins are available:
+# Objective
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The goal is to explain _how_ the application works and _why_ specific coding choices were made, assuming the reader is new to programming or the specific tech stack (e.g., React, TypeScript, Python, etc.).
 
-## React Compiler
+# Required README Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Project Overview
 
-## Expanding the ESLint configuration
+- A concise summary of what the application does and the primary technologies used.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 2. Application Flow
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Describe the lifecycle of the application in a step-by-step narrative:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Entry Point:** Identify the starting file (e.g., `main.tsx`, `index.js`).
+- **Initialization:** Explain state setup and the initial render.
+- **User Interactions:** Detail what happens during events (clicks, input changes).
+- **Logic & Data Flow:** Explain how data is processed or transformed.
+- **Result/Re-render:** Describe the final output the user sees.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 3. Beginner's Guide to the Code
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Scan the code for key concepts (functions, hooks, types, etc.) and group them logically (e.g., "React Hooks", "JavaScript Methods"). For **EACH** significant item identified, use this exact format:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **What it is:** A simple, jargon-free definition.
+- **Where it is used:** Reference the specific line or function in the code.
+- **Why it is used here:** Explain the specific problem it solves in _this_ application.
+- **Other Use Cases:** 1–2 real-world examples of where else this is commonly used.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+_Note: You must clearly distinguish between **Native Language Features** (e.g., `.map()`, `.filter()`) and **Library/Framework Features** (e.g., `useState`, `useEffect`)._
+
+### 4. Suggestions for Improvement
+
+- Analyze the code for potential optimizations, best practices (SEO, accessibility), or missed edge cases.
+- Suggest specific improvements and explain _why_ they would benefit the project.
+
+---
+
+# Style & Context
+
+- **Tone:** Educational, encouraging, and specific.
+- **Clarity:** Avoid vague technical jargon; if a complex term is necessary, define it briefly.
+- **Context:** Base your entire response on the files provided in this chat.
