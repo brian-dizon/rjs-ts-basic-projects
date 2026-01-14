@@ -1,4 +1,4 @@
-import { type BtnContainerProps } from "./types";
+import { type BtnContainerProps } from "../types";
 
 const BtnContainer = ({ jobs, currentItem, setCurrentItem }: BtnContainerProps) => {
   return (

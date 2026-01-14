@@ -1,40 +1,26 @@
-import { useEffect, useState } from "react";
-import JobInfo from "./JobInfo";
-import { type Job } from "./types";
-import BtnContainer from "./BtnContainer";
-
-const url: string = "https://www.course-api.com/react-tabs-project";
+import { useState } from "react";
+import JobInfo from "./components/JobInfo";
+import BtnContainer from "./components/BtnContainer";
+import { useFetchJobs } from "./hooks/useFetchJobs";
 
 const App = () => {
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [jobs, setJobs] = useState<Job[]>([]);
+  const { isLoading, isError, jobs } = useFetchJobs();
   const [currentItem, setCurrentItem] = useState<number>(0);
-
-  const fetchJobs = async (): Promise<void> => {
-    setIsLoading(true);
-    try {
-      const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error("Something went wrong");
-      }
-      const data: Job[] = await response.json();
-      setJobs(data);
-    } catch (error) {
-      if (error instanceof Error) {
-        console.log(error.message);
-      }
-    }
-    setIsLoading(false);
-  };
-
-  useEffect(() => {
-    fetchJobs();
-  }, []);
 
   if (isLoading) {
     return (
       <section className="jobs-center">
         <div className="loading"></div>
+      </section>
+    );
+  }
+
+  if (isError) {
+    return (
+      <section className="jobs-center">
+        <div className="error">
+          <h2>There was an error loading data...</h2>
+        </div>
       </section>
     );
   }

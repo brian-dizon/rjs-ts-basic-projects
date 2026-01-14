@@ -1,11 +1,14 @@
 import Duties from "./Duties";
-import { type JobInfoProps } from "./types";
+import { type JobInfoProps } from "../types";
 
 const JobInfo = ({ jobs, currentItem }: JobInfoProps) => {
-  if (jobs.length === 0) {
+  const job = jobs[currentItem];
+
+  if (!job) {
     return <></>;
   }
-  const { company, dates, duties, title } = jobs[currentItem];
+
+  const { company, dates, duties, title } = job;
 
   return (
     <article className="job-info">
