@@ -1,36 +1,51 @@
-import { useState, type ChangeEvent, type FormEvent, type JSX } from "react";
-import data from "./data";
+// @ts-ignore
+import Values from "values.js";
+import { type ColorValue } from "./types";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import SingleColor from "./SingleColor";
+import { ToastContainer } from "react-toastify";
 
-const App = (): JSX.Element => {
-  const [count, setCount] = useState<number>(1);
-  const [text, setText] = useState<string[]>([]);
+const App = () => {
+  const [color, setColor] = useState<string>("");
+  const [error, setError] = useState<boolean>(false);
+  const [list, setList] = useState<ColorValue[]>(new Values("#f15025").all(10));
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>): void => {
-    e.preventDefault();
-    let amount = count;
-    setText(data.slice(0, amount));
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setColor(e.target.value);
   };
 
-  const handleCountChange = (e: ChangeEvent<HTMLInputElement>): void => {
-    setCount(parseInt(e.target.value));
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    try {
+      const newColors = new Values(color).all(10);
+      setList(newColors);
+      setError(false);
+    } catch (error) {
+      setError(true);
+      console.log(error);
+    }
   };
 
   return (
-    <section className="section-center">
-      <h4>tired of boring lorem ipsum?</h4>
-      <form className="lorem-form" onSubmit={handleSubmit}>
-        <label htmlFor="amount">paragraphs:</label>
-        <input type="number" name="amount" id="amount" min="1" step="1" max="8" value={count} onChange={handleCountChange} />
-        <button className="btn" type="submit">
-          generate
-        </button>
-      </form>
-      <article className="lorem-text">
-        {text.map((item, index) => {
-          return <p key={index}>{item}</p>;
+    <>
+      <section className="flex items-center gap-4 p-8 h-24">
+        <h3 className="text-2xl font-bold">color generator</h3>
+        <form onSubmit={handleSubmit}>
+          <input className={`${error ? "border-red-500" : "border-gray-500"} border p-2 rounded w-48`} type="text" value={color} onChange={handleChange} placeholder="#f15025" />
+          <button className="bg-blue-600 text-white p-2 rounded ml-2 px-4" type="submit">
+            Submit
+          </button>
+        </form>
+      </section>
+
+      <section className="grid grid-cols-[repeat(auto-fit,minmax(223.33px,1fr))] grid-rows-[repeat(auto-fit,minmax(96px,1fr))] min-h-[calc(100vh-100px)]">
+        {list.map((color, index) => {
+          return <SingleColor key={index} {...color} index={index} hexColor={color.hex} />;
         })}
-      </article>
-    </section>
+      </section>
+
+      <ToastContainer />
+    </>
   );
 };
 
